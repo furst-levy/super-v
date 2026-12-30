@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.super-v.position">
+    <value nick="caret" value="0"/>
+    <value nick="pointer" value="1"/>
+    <value nick="center" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.super-v" path="/org/gnome/shell/extensions/super-v/">
+    <key name="toggle-popup" type="as">
+      <default><![CDATA[['<Super>v', '<Control><Super>v']]]></default>
+      <summary>Shortcuts that open the clipboard history</summary>
+    </key>
+    <key name="paste-on-select" type="b">
+      <default>true</default>
+      <summary>Paste the chosen item right away</summary>
+      <description>When off, the item only goes to the clipboard.</description>
+    </key>
+    <key name="max-items" type="i">
+      <range min="5" max="100"/>
+      <default>25</default>
+      <summary>How many unpinned items to keep</summary>
+    </key>
+    <key name="save-images" type="b">
+      <default>true</default>
+      <summary>Keep copied images in the history</summary>
+    </key>
+    <key name="keep-after-logout" type="b">
+      <default>false</default>
+      <summary>Keep unpinned items after logging out</summary>
+      <description>When off, only pinned items are written to the home folder.</description>
+    </key>
+    <key name="position" enum="org.gnome.shell.extensions.super-v.position">
+      <default>'caret'</default>
+      <summary>Where the window opens</summary>
+    </key>
+    <key name="displaced-tray-shortcuts" type="as">
+      <default>[]</default>
+      <summary>Notification list shortcuts to give back when the extension is disabled</summary>
+    </key>
+  </schema>
+</schemalist>

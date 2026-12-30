@@ -1,0 +1,89 @@
+.super-v-panel {
+  background-color: #f3f3f3;
+  color: #1b1b1b;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  padding: 12px 0 8px 0;
+}
+
+.super-v-header {
+  spacing: 6px;
+  padding: 0 14px 8px 18px;
+}
+
+.super-v-title {
+  font-weight: bold;
+}
+
+.super-v-clear {
+  border-radius: 6px;
+  padding: 4px 10px;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.super-v-clear:hover,
+.super-v-clear:focus {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.super-v-list {
+  spacing: 6px;
+  padding: 2px 14px 6px 14px;
+}
+
+.super-v-item {
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-color: #ffffff;
+  padding: 8px 6px 8px 12px;
+  min-height: 60px;
+}
+
+.super-v-item:hover {
+  background-color: #e6e6e6;
+}
+
+.super-v-item:focus {
+  border-color: -st-accent-color;
+}
+
+.super-v-item:active {
+  background-color: #ebebeb;
+}
+
+.super-v-text {
+  max-height: 80px;
+  padding-top: 2px;
+}
+
+.super-v-actions {
+  padding-left: 6px;
+}
+
+.super-v-action {
+  border-radius: 6px;
+  padding: 6px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.super-v-action StIcon {
+  icon-size: 14px;
+}
+
+.super-v-action:hover,
+.super-v-action:focus {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #1b1b1b;
+}
+
+.super-v-action.pinned {
+  background-color: -st-accent-color;
+  color: -st-accent-fg-color;
+}
+
+.super-v-empty {
+  color: rgba(0, 0, 0, 0.65);
+  text-align: center;
+  padding: 0 32px 40px 32px;
+}

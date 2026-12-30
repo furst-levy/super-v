@@ -1,0 +1,10 @@
+{
+  "uuid": "super-v@furst-levy.github.io",
+  "name": "Super V",
+  "description": "Clipboard history like the one in Windows 11: press Super+V, pick something you copied earlier and it is pasted where you were typing.\n\nThis extension reads the clipboard to build the history. Everything stays on your computer. Unpinned items are forgotten when you log out, and content marked as secret by password managers is never stored.",
+  "version-name": "1.0.0",
+  "shell-version": ["50"],
+  "url": "https://github.com/furst-levy/super-v",
+  "gettext-domain": "super-v",
+  "settings-schema": "org.gnome.shell.extensions.super-v"
+}

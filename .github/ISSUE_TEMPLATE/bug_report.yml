@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. You can write in English or Portuguese.
+        Please check that logs and screenshots do not show private things you copied. Security problems go to a [private report](https://github.com/furst-levy/super-v/security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1. Copy a text in ...
+        2. Press Super+V in ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App you were pasting into
+      placeholder: Firefox (snap), Ptyxis, VS Code...
+  - type: input
+    id: version
+    attributes:
+      label: Version of Super V
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and GNOME version
+      description: The command `gnome-shell --version` shows the GNOME version.
+      placeholder: Ubuntu 26.04, GNOME Shell 50.1
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages
+      description: "Output of `journalctl --user -b -o cat /usr/bin/gnome-shell | grep -i 'super.v'`, if there is any."
+      render: text
