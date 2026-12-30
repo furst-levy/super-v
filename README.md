@@ -44,7 +44,29 @@ It was made and tested on Ubuntu. Other systems with GNOME 50 should work, but n
 
 ## Install
 
-### From the release
+### With the .deb package
+
+1. Download the file ending in `.deb` from the [latest release](https://github.com/furst-levy/super-v/releases/latest).
+
+2. Open it with a double click, and App Center offers to install it. Or, in the folder where you saved it:
+
+   ```bash
+   sudo apt install ./gnome-shell-extension-super-v_*_all.deb
+   ```
+
+3. **Log out and back in.** GNOME only finds new extensions when you log in.
+
+4. Open the **Extensions** app, which is installed along with the package, and turn on Super V. This command does the same:
+
+   ```bash
+   gnome-extensions enable super-v@furst-levy.github.io
+   ```
+
+If you installed Super V another way before, [remove it](#uninstall) first. GNOME uses the copy in your home folder when there are two.
+
+### With the .zip file
+
+This one does not need an administrator password, and installs it only for your user.
 
 1. Download `super-v.zip` from the [latest release](https://github.com/furst-levy/super-v/releases/latest). Do not unzip it.
 
@@ -80,17 +102,25 @@ Repeat the installation with the new version, then log out and back in. Your set
 
 ### Uninstall
 
-First turn it off, so that GNOME gets its shortcut back:
+First turn it off in the Extensions app or with this command, so that GNOME gets its shortcut back:
 
 ```bash
 gnome-extensions disable super-v@furst-levy.github.io
 ```
 
+Then remove it. If you used the `.deb` package:
+
+```bash
+sudo apt remove gnome-shell-extension-super-v
+```
+
+If you installed it another way:
+
 ```bash
 gnome-extensions uninstall super-v@furst-levy.github.io
 ```
 
-The script `./uninstall.sh`, in the source code, does both. Pinned items stay in `~/.local/share/super-v` until you delete that folder.
+In that case, the script `./uninstall.sh`, in the source code, does both steps. Pinned items stay in `~/.local/share/super-v` until you delete that folder.
 
 ## How to use it
 

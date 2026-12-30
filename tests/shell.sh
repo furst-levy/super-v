@@ -2,6 +2,7 @@
 # Tests the extension in real GNOME Shells without a screen, away from your
 # session: each has its own D-Bus, settings, home folders and Wayland display.
 # Usage: tests/shell.sh [group...]   (default: all groups, at the same time)
+# With SUPER_V_DEB=1 it tests the .deb package instead of the .zip.
 # Everything it writes stays in a new temporary folder, printed at the end.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,7 +12,12 @@ groups=("$@")
 
 # Short on purpose: socket paths cannot be longer than 107 characters.
 work=$(mktemp -d "${TMPDIR:-/tmp}/sv.XXXX")
-zip=$(./build.sh)
+if [[ -n ${SUPER_V_DEB:-} ]]; then
+    dpkg-deb -x "$(./build-deb.sh)" "$work/deb"
+    export XDG_DATA_DIRS="$work/deb/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+else
+    zip=$(./build.sh)
+fi
 uuid=$(python3 -c 'import json; print(json.load(open("src/metadata.json"))["uuid"])')
 
 run_group() {
@@ -34,7 +40,7 @@ welcome-dialog-last-shown-version='999'
 [org/gnome/desktop/interface]
 color-scheme='prefer-dark'
 KEYS
-    gnome-extensions install --force "$zip"
+    [[ -n ${SUPER_V_DEB:-} ]] || gnome-extensions install --force "$zip"
 
     # An empty private bus stands in for the system one, so the test shell cannot
     # reach the login, network or power services of this computer.

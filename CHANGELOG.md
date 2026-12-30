@@ -4,6 +4,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- A `.deb` package for Ubuntu 26.04, also included in the 1.0.0 release.
+
 ## [1.0.0] - 2026-12-29
 
 First version, for GNOME Shell 50.

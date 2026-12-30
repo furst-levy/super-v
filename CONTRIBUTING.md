@@ -36,6 +36,8 @@ Tests the logic that does not need a desktop. It takes a second.
 
 Opens real GNOME Shells without a screen, isolated from your session, and uses the extension with a virtual keyboard and mouse. It needs a working graphics driver and takes less than a minute. Reports and screenshots go to a temporary folder, whose path is printed at the end.
 
+`SUPER_V_DEB=1 ./tests/shell.sh` does the same with the `.deb` package.
+
 To run only some groups, name them: `./tests/shell.sh pasting looks`. The groups are at the end of [tests/shell/run.js](tests/shell/run.js). Those that start with `real-` paste into real apps, such as Chrome, Firefox and VS Code, and only run when named, because they need the app installed.
 
 ## Where things are
@@ -53,6 +55,10 @@ To run only some groups, name them: `./tests/shell.sh pasting looks`. The groups
 | `src/prefs.js` | The settings window |
 
 To support a terminal or editor that does not paste, add its name to `TERMINALS` or `EDITORS` in `src/paster.js`.
+
+## Packages
+
+`./build.sh` makes the `.zip` file and `./build-deb.sh` the `.deb` package, both in `dist/`. The version of the package comes from `version-name` in `src/metadata.json`.
 
 ## Translating
 

@@ -44,7 +44,29 @@ Foi feito e testado no Ubuntu. Outros sistemas com GNOME 50 devem funcionar, mas
 
 ## Instalar
 
-### Pela versão pronta
+### Pelo pacote .deb
+
+1. Baixe o arquivo que termina em `.deb` da [última versão](https://github.com/furst-levy/super-v/releases/latest).
+
+2. Abra com dois cliques, e a Central de Aplicativos oferece a instalação. Ou, na pasta onde você salvou o arquivo:
+
+   ```bash
+   sudo apt install ./gnome-shell-extension-super-v_*_all.deb
+   ```
+
+3. **Saia da sessão e entre de novo.** O GNOME só encontra extensões novas no login.
+
+4. Abra o app **Extensões**, que é instalado junto com o pacote, e ligue o Super V. Este comando faz o mesmo:
+
+   ```bash
+   gnome-extensions enable super-v@furst-levy.github.io
+   ```
+
+Se você já tinha instalado o Super V de outro jeito, [remova](#remover) antes. Quando há duas cópias, o GNOME usa a da sua pasta pessoal.
+
+### Pelo arquivo .zip
+
+Este não pede senha de administrador e instala só para o seu usuário.
 
 1. Baixe o `super-v.zip` da [última versão](https://github.com/furst-levy/super-v/releases/latest). Não descompacte.
 
@@ -80,17 +102,25 @@ Repita a instalação com a versão nova, saia da sessão e entre de novo. Suas 
 
 ### Remover
 
-Primeiro desligue, para o GNOME receber o atalho de volta:
+Primeiro desligue, no app Extensões ou com este comando, para o GNOME receber o atalho de volta:
 
 ```bash
 gnome-extensions disable super-v@furst-levy.github.io
 ```
 
+Depois remova. Se você usou o pacote `.deb`:
+
+```bash
+sudo apt remove gnome-shell-extension-super-v
+```
+
+Se instalou de outro jeito:
+
 ```bash
 gnome-extensions uninstall super-v@furst-levy.github.io
 ```
 
-O script `./uninstall.sh`, no código-fonte, faz as duas coisas. Os itens fixados ficam em `~/.local/share/super-v` até você apagar essa pasta.
+Nesse caso, o script `./uninstall.sh`, no código-fonte, faz os dois passos. Os itens fixados ficam em `~/.local/share/super-v` até você apagar essa pasta.
 
 ## Como usar
 
